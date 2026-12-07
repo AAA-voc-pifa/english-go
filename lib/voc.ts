@@ -106,7 +106,7 @@ export async function verifyVoc(): Promise<void> {
   const body: unknown = await response.json().catch(() => null)
   if (response.ok && isRecord(body) && body.ok === true) return
   if (response.status === 401) {
-    throw new Error("Word list rejected the password. Check MY_VOC_API_PASSWORD")
+    throw new Error("Word list rejected the password. Check VOC_API_PASSWORD")
   }
   throw new Error(`Word list check failed (${response.status})`)
 }

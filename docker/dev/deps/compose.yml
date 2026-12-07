@@ -7,14 +7,14 @@ services:
     volumes:
       - english_go_db:/data/db
 
-  my-voc:
+  voc-api:
     image: my-voc:latest
     pull_policy: never
     ports:
-      - "${MY_VOC_API_PORT}:80"
+      - "${VOC_API_PORT}:80"
     environment:
-      MONGODB_URI: mongodb://db:27017/my-voc
-      AUTHENTICATION: ${MY_VOC_API_PASSWORD:?未设置 my-voc 服务的 AUTHENTICATION}
+      MONGODB_URI: mongodb://db:27017/voc-api
+      AUTHENTICATION: ${VOC_API_PASSWORD:?未设置 voc-api 服务的 AUTHENTICATION}
     depends_on:
       - db
     restart: unless-stopped

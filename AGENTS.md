@@ -24,7 +24,7 @@ Data: `sentences` = word/en/zh · `stars` = sentenceId + points · `practices` /
 
 ## External services
 
-- my-voc: `http://127.0.0.1:${MY_VOC_API_PORT}/docs`
+- voc-api (my-voc): `http://127.0.0.1:${VOC_API_PORT}/docs`
 - llm4voc: https://raw.githubusercontent.com/AAA-voc-pifa/llm4voc/refs/heads/main/http_api.md
 - edge-tts-server: `http://127.0.0.1:${TTS_API_PORT}/docs`
 
