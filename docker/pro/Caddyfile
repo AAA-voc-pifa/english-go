@@ -1,0 +1,9 @@
+voc.ppz.abrdns.com {
+	reverse_proxy :20002
+}
+tts.ppz.abrdns.com {
+	reverse_proxy :20004
+}
+english-go.ppz.abrdns.com {
+	reverse_proxy :20005
+}
