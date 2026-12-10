@@ -1,43 +1,46 @@
+name: english-go-project-dev
+
 services:
   db:
     image: mongo:8.0
+    container_name: english-go-db
     ports:
-      - "127.0.0.1:27017:27017"
+      - "127.0.0.1:${MONGO_PORT:?}:27017"
     restart: unless-stopped
     volumes:
       - english_go_db:/data/db
 
   voc-api:
-    image: my-voc:latest
-    pull_policy: never
+    image: ghcr.io/aaa-voc-pifa/voc-api:latest
+    container_name: voc-api
     ports:
-      - "${VOC_API_PORT}:80"
+      - "127.0.0.1:${VOC_API_PORT:?}:80"
     environment:
       MONGODB_URI: mongodb://db:27017/voc-api
-      AUTHENTICATION: ${VOC_API_PASSWORD:?未设置 voc-api 服务的 AUTHENTICATION}
+      AUTHENTICATION: ${VOC_API_PASSWORD:?}
     depends_on:
       - db
     restart: unless-stopped
 
   llm4voc:
-    image: llm4voc:latest
-    pull_policy: never
+    image: ghcr.io/aaa-voc-pifa/llm4voc:latest
+    container_name: llm4voc
     ports:
-      - "127.0.0.1:${LLM4VOC_API_PORT}:80"
+      - "127.0.0.1:${LLM4VOC_API_PORT:?}:80"
     environment:
-      DEEPSEEK_APIKEY: ${LLM4VOC_DEEPSEEK_APIKEY:?未设置 llm4voc 服务的 DeepSeek API Key}
-      AUTHENTICATION: ${LLM4VOC_API_PASSWORD:?未设置 llm4voc 服务的 AUTHENTICATION}
+      DEEPSEEK_APIKEY: ${LLM4VOC_DEEPSEEK_APIKEY:?}
+      AUTHENTICATION: ${LLM4VOC_API_PASSWORD:?}
     depends_on:
       - db
     restart: unless-stopped
 
   edge-tts-server:
-    image: edge-tts-server:latest
-    pull_policy: never
+    image: ghcr.io/aaa-voc-pifa/edge-tts-server:latest
+    container_name: edge-tts-server
     ports:
-      - "${TTS_API_PORT}:80"
+      - "127.0.0.1:${TTS_API_PORT:?}:80"
     environment:
-      AUTHENTICATION: ${TTS_API_PASSWORD:?未设置 edge-tts-server 服务的 AUTHENTICATION}
+      AUTHENTICATION: ${TTS_API_PASSWORD:?}
     restart: unless-stopped
 
 volumes:

@@ -1,3 +1,5 @@
+name: english-go-project-pro
+
 services:
   db:
     image: mongo:8.0
